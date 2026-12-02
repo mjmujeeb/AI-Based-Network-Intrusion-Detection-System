@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelAI NIDS — AI-Based Network Intrusion Detection System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+<div class="soc-wrapper">
+    <!-- ==================== SIDEBAR NAVIGATION ==================== -->
+    <aside class="soc-sidebar">
+        <div class="soc-brand">
+            <div class="brand-shield"><i class="bi bi-shield-check"></i></div>
+            <div>
+                <div class="brand-title">SentinelAI NIDS</div>
+                <div class="brand-sub">AI Intrusion Detection</div>
+            </div>
+        </div>
+
+        <nav class="soc-nav" id="sidebarNav">
+            <button class="soc-nav-btn active" data-section="sec-overview">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard Overview
+            </button>
+            <button class="soc-nav-btn" data-section="sec-live">
+                <i class="bi bi-activity"></i> Live Network Monitor
+            </button>
+            <button class="soc-nav-btn" data-section="sec-detection">
+                <i class="bi bi-cpu-fill"></i> Intrusion &amp; ML Lab
+            </button>
+            <button class="soc-nav-btn" data-section="sec-alerts">
+                <i class="bi bi-bell-fill"></i> Security Alerts
+                <span class="badge rounded-pill bg-danger ms-auto" id="navAlertBadge">0</span>
+            </button>
+            <button class="soc-nav-btn" data-section="sec-analytics">
+                <i class="bi bi-bar-chart-line-fill"></i> Analytics &amp; Metrics
+            </button>
+            <button class="soc-nav-btn" data-section="sec-logs">
+                <i class="bi bi-journal-code"></i> Logs &amp; Export
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="d-flex justify-content-between mb-1">
+                <span>Capture Engine:</span>
+                <span class="text-info fw-semibold" id="capEngineTag">Scapy + Npcap</span>
+            </div>
+            <div class="d-flex justify-content-between mb-1">
+                <span>ML Model:</span>
+                <span class="text-success fw-semibold" id="sidebarModelTag">Loading...</span>
+            </div>
+            <div class="text-muted mt-2" style="font-size:0.71rem;">
+                Passive Read-Only Mode &bull; SQLite WAL
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="soc-main">
+        <!-- Top Action Bar -->
+        <header class="soc-topbar">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <span class="status-pill stopped" id="monitoringStatusPill">
+                    <span class="pulse-dot"></span>
+                    <span id="monitoringStatusText">MONITORING: STOPPED</span>
+                </span>
+                <span class="text-secondary small" id="activeIfaceLabel">
+                    Interface: Auto (Standby)
+                </span>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <button class="btn btn-sm btn-success fw-semibold px-3" id="btnTopStart" onclick="startMonitoring()">
+                    <i class="bi bi-play-fill me-1"></i>Start Monitoring
+                </button>
+                <button class="btn btn-sm btn-outline-danger fw-semibold px-3" id="btnTopStop" onclick="stopMonitoring()" disabled>
+                    <i class="bi bi-stop-fill me-1"></i>Stop Monitoring
+                </button>
+                <a class="btn btn-sm btn-outline-info fw-semibold" href="/api/reports/export?format=markdown">
+                    <i class="bi bi-file-earmark-arrow-down me-1"></i>Export Report
+                </a>
+            </div>
+        </header>
+
+        <!-- Toast / Notification Banner -->
+        <div class="px-4 pt-3" id="toastArea"></div>
+
+        <main class="soc-content">
+
+            <!-- ============================================================
+                 SECTION 1: DASHBOARD OVERVIEW
+                 ============================================================ -->
+            <section class="soc-section active" id="sec-overview">
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="kpi-card">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="kpi-label">Total Analyzed</div>
+                                    <div class="kpi-value text-info" id="kpiTotalPackets">0</div>
+                                </div>
+                                <div class="kpi-icon" style="background:rgba(56,189,248,0.14);color:#38bdf8;">
+                                    <i class="bi bi-hdd-network"></i>
+                                </div>
+                            </div>
+                            <div class="kpi-meta" id="kpiModeSplit">Live: 0 | Dataset: 0</div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="kpi-card">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="kpi-label">Normal Traffic</div>
+                                    <div class="kpi-value text-success" id="kpiNormalTraffic">0</div>
+                                </div>
+                                <div class="kpi-icon" style="background:rgba(16,185,129,0.14);color:#34d399;">
+                                    <i class="bi bi-check2-circle"></i>
+                                </div>
+                            </div>
+                            <div class="kpi-meta" id="kpiNormalPct">Benign verified flows</div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="kpi-card">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="kpi-label">Suspicious Traffic</div>
+                                    <div class="kpi-value text-warning" id="kpiSuspiciousTraffic">0</div>
+                                </div>
+                                <div class="kpi-icon" style="background:rgba(245,158,11,0.15);color:#fbbf24;">
+                                    <i class="bi bi-exclamation-diamond"></i>
+                                </div>
+                            </div>
+                            <div class="kpi-meta">Port scans &amp; anomalies</div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="kpi-card">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="kpi-label">Detected Attacks</div>
+                                    <div class="kpi-value text-danger" id="kpiDetectedAttacks">0</div>
+                                </div>
+                                <div class="kpi-icon" style="background:rgba(244,63,94,0.16);color:#fb7185;">
+                                    <i class="bi bi-shield-exclamation"></i>
+                                </div>
+                            </div>
+                            <div class="kpi-meta" id="kpiAlertsCount">0 security alerts logged</div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-xl">
+                        <div class="kpi-card">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="kpi-label">Active ML Engine</div>
+                                    <div class="kpi-value" style="font-size:1.25rem;color:#c084fc;" id="kpiModelName">Random Forest</div>
+                                </div>
+                                <div class="kpi-icon" style="background:rgba(168,85,247,0.16);color:#c084fc;">
+                                    <i class="bi bi-robot"></i>
+                                </div>
+                            </div>
+                            <div class="kpi-meta" id="kpiModelAcc">Accuracy: -- | F1: --</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overview Charts Row -->
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-lg-8">
+                        <div class="soc-card">
+                            <div class="soc-card-header">
+                                <h2 class="soc-card-title">
+                                    <i class="bi bi-graph-up text-info"></i> Network Traffic Activity (Normal vs Malicious)
+                                </h2>
+                                <span class="badge bg-dark border border-secondary text-secondary">Real-Time &amp; Batch History</span>
+                            </div>
+                            <div id="chartOverviewTimeline" class="plotly-box"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-4">
+                        <div class="soc-card">
+                            <div class="soc-card-header">
+                                <h2 class="soc-card-title">
+                                    <i class="bi bi-pie-chart-fill text-warning"></i> Top Attack Categories
+                                </h2>
+                            </div>
+                            <div id="chartOverviewAttacks" class="plotly-box"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Security Alerts & Suspicious Sources -->
+                <div class="row g-3">
+                    <div class="col-12 col-lg-7">
+                        <div class="soc-card">
+                            <div class="soc-card-header">
+                                <h2 class="soc-card-title">
+                                    <i class="bi bi-lightning-charge-fill text-danger"></i> Recent Security Alerts
+                                </h2>
+                                <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="switchSection('sec-alerts')">View All</button>
+                            </div>
+                            <div class="soc-table-wrap" style="max-height:290px;">
+                                <table class="soc-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Time</th>
+                                            <th>Mode</th>
+                                            <th>Attack Type</th>
+                                            <th>Source IP</th>
+                                            <th>Target</th>
+                                            <th>Confidence</th>
+                                            <th>Severity</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="overviewAlertsBody">
+                                        <tr><td colspan="7" class="text-center text-secondary py-4">No alerts triggered yet.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-5">
+                        <div class="soc-card">
+                            <div class="soc-card-header">
+                                <h2 class="soc-card-title">
+                                    <i class="bi bi-crosshair text-warning"></i> Top Suspicious Source IPs
+                                </h2>
+                            </div>
+                            <div class="soc-table-wrap" style="max-height:290px;">
+                                <table class="soc-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Source IP</th>
+                                            <th>Alerts</th>
+                                            <th>Threat Types</th>
+                                            <th>Max Severity</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="suspiciousIpsBody">
+                                        <tr><td colspan="4" class="text-center text-secondary py-4">No suspicious hosts flagged.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 2: LIVE NETWORK MONITORING
+                 ============================================================ -->
+            <section class="soc-section" id="sec-live">
+                <div class="soc-card mb-3">
+                    <div class="soc-card-header flex-wrap">
+                        <h2 class="soc-card-title">
+                            <i class="bi bi-broadcast-pin text-info"></i> Live Packet Capture &amp; Controlled Localhost Verification
+                        </h2>
+                        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25">
+                            Live Scapy Sniffer + 20-Feature Flow ML + Sliding-Window Rules
+                        </span>
+                    </div>
+
+                    <div class="row g-3 align-items-end">
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small text-secondary mb-1">Network Interface</label>
+                            <select class="form-select-soc w-100" id="selectInterface">
+                                <option value="AUTO">Auto (Active Interface + Npcap Loopback)</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small text-secondary mb-1">BPF Capture Filter (Optional)</label>
+                            <input type="text" class="form-control-soc w-100 mono" id="inputBpfFilter" value="ip" placeholder="e.g. ip or tcp">
+                        </div>
+                        <div class="col-12 col-md-5 d-flex gap-2 flex-wrap">
+                            <button class="btn btn-success fw-semibold" id="btnLiveStart" onclick="startMonitoring()">
+                                <i class="bi bi-play-circle me-1"></i>Start Monitoring
+                            </button>
+                            <button class="btn btn-danger fw-semibold" id="btnLiveStop" onclick="stopMonitoring()" disabled>
+                                <i class="bi bi-stop-circle me-1"></i>Stop Monitoring
+                            </button>
+                            <button class="btn btn-outline-light" onclick="refreshLivePackets()">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Refresh Stream
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr class="border-secondary border-opacity-25 my-3">
+
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <div class="small text-secondary">
+                            <i class="bi bi-shield-lock text-success me-1"></i>
+                            <strong>Safe Isolated Localhost Generator (127.0.0.1 Only):</strong>
+                            Test live detection safely on your own loopback interface without touching external systems:
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-sm btn-outline-success" onclick="triggerLocalTraffic('normal')">
+                                <i class="bi bi-check-circle me-1"></i>Normal HTTP Traffic
+                            </button>
+                            <button class="btn btn-sm btn-outline-warning" onclick="triggerLocalTraffic('portscan')">
+                                <i class="bi bi-radar me-1"></i>Controlled Port Scan
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="triggerLocalTraffic('bruteforce')">
+                                <i class="bi bi-key me-1"></i>Controlled Auth Burst
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="triggerLocalTraffic('dos')">
+                                <i class="bi bi-tsunami me-1"></i>Controlled UDP Flood
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="soc-card">
+                    <div class="soc-card-header">
+                        <h2 class="soc-card-title">
+                            <i class="bi bi-terminal text-info"></i> Live Captured Packet Feed
+                        </h2>
+                        <span class="small text-secondary" id="liveSessionCounter">Session Captured: 0 packets</span>
+                    </div>
+                    <div class="soc-table-wrap" style="max-height:500px;">
+                        <table class="soc-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Source IP</th>
+                                    <th>Source Port</th>
+                                    <th>Destination IP</th>
+                                    <th>Dest Port</th>
+                                    <th>Protocol</th>
+                                    <th>Length / Flags</th>
+                                    <th>Verdict</th>
+                                    <th>Confidence</th>
+                                </tr>
+                            </thead>
+                            <tbody id="livePacketsBody">
+                                <tr><td colspan="9" class="text-center text-secondary py-4">Click "Start Monitoring" to capture live network packets.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 3: INTRUSION DETECTION & MACHINE LEARNING LAB
+                 ============================================================ -->
+            <section class="soc-section" id="sec-detection">
+                <div class="row g-3 mb-3">
+                    <!-- Dataset Upload Card -->
+                    <div class="col-12 col-lg-5">
+                        <div class="soc-card">
+                            <div class="soc-card-header">
+                                <h2 class="soc-card-title">
+                                    <i class="bi bi-cloud-arrow-up-fill text-info"></i> 1. Upload Network Dataset
+                                </h2>
+                                <span class="mode-badge mode-DATASET">OFFLINE LAB</span>
+                            </div>
+                            <p class="small text-secondary mb-3">
+                                Upload any CSV/TXT dataset supporting <strong>CIC-IDS2017</strong>, <strong>NSL-KDD</strong>,
+                                <strong>UNSW-NB15</strong>, or <strong>20-Feature Network Flow</strong> schemas.
+                            </p>
+                            <div class="mb-3">
+                                <input type="file" class="form-control-soc w-100" id="datasetFileInput" accept=".csv,.txt">
+                            </div>
+                            <button class="btn btn-info fw-semibold w-100 mb-3" id="btnUploadDataset" onclick="uploadDataset()">
+                                <i class="bi bi-upload me-1"></i>Upload &amp; Verify Preprocessing
+                            </button>
+
+                            <div id="uploadSummaryBox" class="p-3 rounded border border-secondary border-opacity-25 d-none" style="background:#091120;">
+                                <div class="fw-semibold text-info small mb-2" id="uploadSumTitle">Preprocessing Inspection</div>
+                                <div class="row g-2 small" id="uploadSumMetrics"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Train Model & Run Batch Detection Card -->
+                    <div class="col-12 col-lg-7">
+                        <div class="soc-card">
+                            <div class="soc-card-header">
+                                <h2 class="soc-card-title">
+                                    <i class="bi bi-sliders2 text-purple"></i> 2. Train ML Pipeline &amp; Run Offline Detection
+                                </h2>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-md-7">
+                                    <label class="form-label small text-secondary mb-1">Select Dataset (Built-in or Uploaded)</label>
+                                    <select class="form-select-soc w-100" id="selectDataset"></select>
+                                </div>
+                                <div class="col-12 col-md-5">
+                                    <label class="form-label small text-secondary mb-1">Supervised Classifier</label>
+                                    <select class="form-select-soc w-100" id="selectClassifier">
+                                        <option value="Random Forest">Random Forest (+ Isolation Forest)</option>
+                                        <option value="XGBoost">XGBoost (+ Isolation Forest)</option>
+                                        <option value="Decision Tree">Decision Tree (+ Isolation Forest)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 flex-wrap mb-3">
+                                <button class="btn btn-primary fw-semibold px-4" id="btnTrainModel" onclick="trainModel()">
+                                    <i class="bi bi-cpu me-1"></i>Train Model (Labeled Dataset)
+                                </button>
+                                <button class="btn btn-warning fw-semibold px-4 text-dark" id="btnRunDetection" onclick="runBatchDetection()">
+                                    <i class="bi bi-search-heart me-1"></i>Run Detection on Dataset
+                                </button>
+                            </div>
+
+                            <div class="p-3 rounded border border-secondary border-opacity-25 small text-secondary" style="background:#091120;" id="detectionResultSummary">
+                                <strong>Quick Demo Guide:</strong>
+                                <ul class="mb-0 mt-1 ps-3">
+                                    <li>Choose <code>nsl_kdd_benchmark.csv</code> or <code>cic_flow_training.csv</code> and click <strong>Train Model</strong> to run leakage-free training &amp; evaluation.</li>
+                                    <li>Choose <code>flow_normal_sample.csv</code> / <code>nsl_kdd_normal_sample.csv</code> (Normal) or <code>flow_attack_sample.csv</code> / <code>nsl_kdd_attack_sample.csv</code> (Labeled Attacks) and click <strong>Run Detection on Dataset</strong>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch Detection Results Table -->
+                <div class="soc-card">
+                    <div class="soc-card-header">
+                        <h2 class="soc-card-title">
+                            <i class="bi bi-shield-shaded text-warning"></i> Intrusion Detection Verdict Breakdown
+                        </h2>
+                        <span class="small text-secondary" id="batchVerdictSubtitle">Showing sample predictions from latest run</span>
+                    </div>
+                    <div class="soc-table-wrap" style="max-height:420px;">
+                        <table class="soc-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Mode</th>
+                                    <th>Source</th>
+                                    <th>Destination</th>
+                                    <th>Port / Proto</th>
+                                    <th>Predicted Class</th>
+                                    <th>Ground Truth</th>
+                                    <th>Confidence</th>
+                                    <th>Anomaly Score</th>
+                                    <th>Severity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="batchResultsBody">
+                                <tr><td colspan="10" class="text-center text-secondary py-4">Select a dataset above and click "Run Detection on Dataset" to inspect individual sample predictions.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 4: SECURITY ALERTS
+                 ============================================================ -->
+            <section class="soc-section" id="sec-alerts">
+                <div class="soc-card mb-3">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small text-secondary mb-1">Severity</label>
+                            <select class="form-select-soc w-100" id="alertFilterSeverity" onchange="loadAlerts()">
+                                <option value="ALL">All Severities</option>
+                                <option value="CRITICAL">CRITICAL</option>
+                                <option value="HIGH">HIGH</option>
+                                <option value="MEDIUM">MEDIUM</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small text-secondary mb-1">Detection Source</label>
+                            <select class="form-select-soc w-100" id="alertFilterMode" onchange="loadAlerts()">
+                                <option value="ALL">Live + Offline Dataset</option>
+                                <option value="LIVE">LIVE Packet Capture Only</option>
+                                <option value="DATASET">DATASET Inference Only</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small text-secondary mb-1">Filter by IP or Description</label>
+                            <input type="text" class="form-control-soc w-100" id="alertFilterIp" placeholder="e.g. 127.0.0.1 or PortScan" oninput="loadAlerts()">
+                        </div>
+                        <div class="col-12 col-md-2">
+                            <button class="btn btn-outline-info w-100" onclick="loadAlerts()">
+                                <i class="bi bi-funnel me-1"></i>Filter Alerts
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="soc-card">
+                    <div class="soc-card-header">
+                        <h2 class="soc-card-title">
+                            <i class="bi bi-bell-fill text-danger"></i> Security Alert Feed
+                        </h2>
+                        <span class="small text-secondary" id="alertsTotalCountLabel">0 alerts</span>
+                    </div>
+                    <div class="soc-table-wrap" style="max-height:520px;">
+                        <table class="soc-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Timestamp</th>
+                                    <th>Mode</th>
+                                    <th>Attack Type</th>
+                                    <th>Source IP</th>
+                                    <th>Target IP:Port</th>
+                                    <th>Method</th>
+                                    <th>Confidence</th>
+                                    <th>Severity</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody id="alertsTableBody">
+                                <tr><td colspan="10" class="text-center text-secondary py-4">No security alerts recorded yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 5: ANALYTICS & MODEL EVALUATION
+                 ============================================================ -->
+            <section class="soc-section" id="sec-analytics">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <h2 class="h5 mb-0 fw-bold">
+                        <i class="bi bi-graph-up-arrow text-info me-2"></i>Traffic Analytics &amp; Machine Learning Evaluation
+                    </h2>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="small text-secondary">Inspect Trained Pipeline:</span>
+                        <select class="form-select-soc" id="analyticsSchemaSelect" onchange="loadAnalytics()">
+                            <option value="FLOW">20-Feature Live Flow Pipeline (FLOW)</option>
+                            <option value="NSL_KDD">NSL-KDD Benchmark Pipeline (NSL_KDD)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ML Metric Scorecards -->
+                <div class="row g-3 mb-3">
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card text-center">
+                            <div class="kpi-label">Accuracy</div>
+                            <div class="kpi-value text-info" id="evalAcc">--</div>
+                            <div class="kpi-meta" id="evalModelLabel">--</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card text-center">
+                            <div class="kpi-label">Precision (Weighted)</div>
+                            <div class="kpi-value text-primary" id="evalPrec">--</div>
+                            <div class="kpi-meta" id="evalSplitLabel">Held-out 20% Test Split</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card text-center">
+                            <div class="kpi-label">Recall (Weighted)</div>
+                            <div class="kpi-value text-success" id="evalRec">--</div>
+                            <div class="kpi-meta" id="evalRocLabel">ROC-AUC: --</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card text-center">
+                            <div class="kpi-label">F1-Score (Weighted)</div>
+                            <div class="kpi-value text-warning" id="evalF1">--</div>
+                            <div class="kpi-meta" id="evalIsoLabel">Isolation Forest Ready</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 1: Protocol Distribution + Normal vs Malicious -->
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-lg-6">
+                        <div class="soc-card">
+                            <div class="soc-card-header">
+                                <h3 class="soc-card-title"><i class="bi bi-diagram-3 text-info"></i> Protocol Distribution</h3>
+                            </div>
+                            <div id="chartProtocolDist" class="plotly-box"></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div class="soc-card">
+                            <div class="soc-card-header">
+                                <h3 class="soc-card-title"><i class="bi bi-shield-check text-success"></i> Normal vs Malicious Traffic</h3>
+                            </div>
+                            <div id="chartNormalVsMalicious" class="plotly-box"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Classifier Comparison + Confusion Matrix -->
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-lg-6">
+                        <div class="soc-card">
+                            <div class="soc-card-header">
+                                <h3 class="soc-card-title"><i class="bi bi-bar-chart-steps text-primary"></i> Multi-Model Evaluation Comparison</h3>
+                            </div>
+                            <div id="chartModelComparison" class="plotly-box"></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div class="soc-card">
+                            <div class="soc-card-header">
+                                <h3 class="soc-card-title"><i class="bi bi-grid-3x3-gap-fill text-warning"></i> Test-Set Confusion Matrix</h3>
+                            </div>
+                            <div id="chartConfusionMatrix" class="plotly-box"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Top Predictive Features -->
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="soc-card">
+                            <div class="soc-card-header">
+                                <h3 class="soc-card-title"><i class="bi bi-stars text-info"></i> Top Predictive Traffic Features (Gini / Gain Importance)</h3>
+                            </div>
+                            <div id="chartFeatureImportance" class="plotly-box" style="min-height:320px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 6: SEARCHABLE LOGS & CSV EXPORT
+                 ============================================================ -->
+            <section class="soc-section" id="sec-logs">
+                <div class="soc-card mb-3">
+                    <div class="soc-card-header flex-wrap">
+                        <h2 class="soc-card-title">
+                            <i class="bi bi-search text-info"></i> Searchable Detection History &amp; Audit Export
+                        </h2>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-success fw-semibold" onclick="exportLogsCsv()">
+                                <i class="bi bi-filetype-csv me-1"></i>Export Filtered Logs to CSV
+                            </button>
+                            <a class="btn btn-sm btn-outline-info" href="/api/reports/export?format=json">
+                                <i class="bi bi-filetype-json me-1"></i>Export JSON Report
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 align-items-end">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small text-secondary mb-1">Keyword Search</label>
+                            <input type="text" class="form-control-soc w-100" id="logSearch" placeholder="Protocol, details, verdict...">
+                        </div>
+                        <div class="col-12 col-md-2">
+                            <label class="form-label small text-secondary mb-1">IP Address</label>
+                            <input type="text" class="form-control-soc w-100 mono" id="logIp" placeholder="e.g. 127.0.0.1">
+                        </div>
+                        <div class="col-12 col-md-2">
+                            <label class="form-label small text-secondary mb-1">Classification</label>
+                            <select class="form-select-soc w-100" id="logAttackType">
+                                <option value="ALL">All Classes</option>
+                                <option value="Normal">Normal</option>
+                                <option value="PortScan">PortScan</option>
+                                <option value="DoS">DoS</option>
+                                <option value="DDoS">DDoS</option>
+                                <option value="BruteForce">BruteForce</option>
+                                <option value="Suspicious">Suspicious</option>
+                                <option value="Anomaly">Anomaly</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <label class="form-label small text-secondary mb-1">From Date</label>
+                            <input type="date" class="form-control-soc w-100" id="logDateFrom">
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <label class="form-label small text-secondary mb-1">To Date</label>
+                            <input type="date" class="form-control-soc w-100" id="logDateTo">
+                        </div>
+                        <div class="col-12 col-md-1">
+                            <button class="btn btn-info w-100 fw-semibold" onclick="loadLogs()">Go</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="soc-card">
+                    <div class="soc-card-header">
+                        <h2 class="soc-card-title"><i class="bi bi-database-check text-success"></i> Persistent SQLite Detection Logs</h2>
+                        <span class="small text-secondary" id="logsCountLabel">0 matching records</span>
+                    </div>
+                    <div class="soc-table-wrap" style="max-height:520px;">
+                        <table class="soc-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Timestamp</th>
+                                    <th>Mode</th>
+                                    <th>Source IP:Port</th>
+                                    <th>Dest IP:Port</th>
+                                    <th>Proto</th>
+                                    <th>Classification</th>
+                                    <th>Confidence</th>
+                                    <th>Severity</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logsTableBody">
+                                <tr><td colspan="10" class="text-center text-secondary py-4">Loading detection history...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

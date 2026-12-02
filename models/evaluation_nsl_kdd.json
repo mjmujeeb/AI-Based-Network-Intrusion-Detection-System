@@ -1,0 +1,495 @@
+{
+  "trained_at": "2026-12-02 12:10:02",
+  "dataset_name": "nsl_kdd_benchmark.csv",
+  "schema_type": "NSL_KDD",
+  "active_model": "Random Forest",
+  "available_models": [
+    "Random Forest",
+    "Decision Tree",
+    "XGBoost"
+  ],
+  "num_train_rows": 4656,
+  "num_test_rows": 1164,
+  "num_features_raw": 41,
+  "num_features_encoded": 111,
+  "class_names": [
+    "BruteForce",
+    "DoS",
+    "Normal",
+    "PortScan",
+    "Suspicious"
+  ],
+  "dataset_summary": {
+    "file_name": "nsl_kdd_benchmark.csv",
+    "file_path": "D:\\jtp\\AI-Based-Network-Intrusion-Detection-System\\data\\datasets\\nsl_kdd_benchmark.csv",
+    "schema_type": "NSL_KDD",
+    "rows": 5820,
+    "columns": 42,
+    "column_names": [
+      "duration",
+      "protocol_type",
+      "service",
+      "flag",
+      "src_bytes",
+      "dst_bytes",
+      "land",
+      "wrong_fragment",
+      "urgent",
+      "hot",
+      "num_failed_logins",
+      "logged_in",
+      "num_compromised",
+      "root_shell",
+      "su_attempted",
+      "num_root",
+      "num_file_creations",
+      "num_shells",
+      "num_access_files",
+      "num_outbound_cmds",
+      "is_host_login",
+      "is_guest_login",
+      "count",
+      "srv_count",
+      "serror_rate",
+      "srv_serror_rate",
+      "rerror_rate",
+      "srv_rerror_rate",
+      "same_srv_rate",
+      "diff_srv_rate",
+      "srv_diff_host_rate",
+      "dst_host_count",
+      "dst_host_srv_count",
+      "dst_host_same_srv_rate",
+      "dst_host_diff_srv_rate",
+      "dst_host_same_src_port_rate",
+      "dst_host_srv_diff_host_rate",
+      "dst_host_serror_rate",
+      "dst_host_srv_serror_rate",
+      "dst_host_rerror_rate",
+      "dst_host_srv_rerror_rate",
+      "label"
+    ],
+    "has_labels": true,
+    "label_column": "label",
+    "label_distribution": {
+      "Normal": 2400,
+      "DoS": 1600,
+      "PortScan": 1600,
+      "BruteForce": 209,
+      "Suspicious": 11
+    },
+    "missing_values_found": 0,
+    "infinite_values_cleaned": 0,
+    "duplicate_rows_found": 0
+  },
+  "preprocessing_stats": {
+    "rows_before_cleaning": 5820,
+    "rows_after_dedup": 5820,
+    "final_rows": 5820,
+    "numeric_feature_count": 38,
+    "categorical_feature_count": 3
+  },
+  "active_metrics": {
+    "accuracy": 0.9923,
+    "precision": 0.9905,
+    "recall": 0.9923,
+    "f1_score": 0.9913,
+    "roc_auc": 0.9999,
+    "training_time_sec": 0.741,
+    "confusion_matrix": [
+      [
+        38,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        320,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        477,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        320,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "per_class_metrics": {
+      "BruteForce": {
+        "precision": 0.9744,
+        "recall": 0.9048,
+        "f1_score": 0.9383,
+        "support": 42
+      },
+      "DoS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 320
+      },
+      "Normal": {
+        "precision": 0.9896,
+        "recall": 0.9938,
+        "f1_score": 0.9917,
+        "support": 480
+      },
+      "PortScan": {
+        "precision": 0.9907,
+        "recall": 1.0,
+        "f1_score": 0.9953,
+        "support": 320
+      },
+      "Suspicious": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 2
+      }
+    }
+  },
+  "model_comparison": {
+    "Random Forest": {
+      "accuracy": 0.9923,
+      "precision": 0.9905,
+      "recall": 0.9923,
+      "f1_score": 0.9913,
+      "roc_auc": 0.9999,
+      "training_time_sec": 0.741,
+      "confusion_matrix": [
+        [
+          38,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          320,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          477,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          320,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "per_class_metrics": {
+        "BruteForce": {
+          "precision": 0.9744,
+          "recall": 0.9048,
+          "f1_score": 0.9383,
+          "support": 42
+        },
+        "DoS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 320
+        },
+        "Normal": {
+          "precision": 0.9896,
+          "recall": 0.9938,
+          "f1_score": 0.9917,
+          "support": 480
+        },
+        "PortScan": {
+          "precision": 0.9907,
+          "recall": 1.0,
+          "f1_score": 0.9953,
+          "support": 320
+        },
+        "Suspicious": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 2
+        }
+      }
+    },
+    "Decision Tree": {
+      "accuracy": 0.9794,
+      "precision": 0.9776,
+      "recall": 0.9794,
+      "f1_score": 0.9785,
+      "roc_auc": 0.9852,
+      "training_time_sec": 0.047,
+      "confusion_matrix": [
+        [
+          34,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          320,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          469,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          317,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "per_class_metrics": {
+        "BruteForce": {
+          "precision": 0.8293,
+          "recall": 0.8095,
+          "f1_score": 0.8193,
+          "support": 42
+        },
+        "DoS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 320
+        },
+        "Normal": {
+          "precision": 0.9771,
+          "recall": 0.9771,
+          "f1_score": 0.9771,
+          "support": 480
+        },
+        "PortScan": {
+          "precision": 0.9814,
+          "recall": 0.9906,
+          "f1_score": 0.986,
+          "support": 320
+        },
+        "Suspicious": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 2
+        }
+      }
+    },
+    "XGBoost": {
+      "accuracy": 0.9905,
+      "precision": 0.9896,
+      "recall": 0.9905,
+      "f1_score": 0.99,
+      "roc_auc": 0.9998,
+      "training_time_sec": 1.595,
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          4,
+          0,
+          1
+        ],
+        [
+          0,
+          319,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          478,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          319,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "per_class_metrics": {
+        "BruteForce": {
+          "precision": 0.9737,
+          "recall": 0.881,
+          "f1_score": 0.925,
+          "support": 42
+        },
+        "DoS": {
+          "precision": 0.9969,
+          "recall": 0.9969,
+          "f1_score": 0.9969,
+          "support": 320
+        },
+        "Normal": {
+          "precision": 0.9876,
+          "recall": 0.9958,
+          "f1_score": 0.9917,
+          "support": 480
+        },
+        "PortScan": {
+          "precision": 0.9938,
+          "recall": 0.9969,
+          "f1_score": 0.9953,
+          "support": 320
+        },
+        "Suspicious": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 2
+        }
+      }
+    }
+  },
+  "isolation_forest": {
+    "contamination": 0.08,
+    "trained_on_normal_samples": 1920,
+    "test_anomaly_flag_rate": 0.5498,
+    "unsupervised_attack_recall": 0.8757
+  },
+  "feature_importances": [
+    {
+      "feature": "dst_host_srv_count",
+      "importance": 0.07499
+    },
+    {
+      "feature": "src_bytes",
+      "importance": 0.07324
+    },
+    {
+      "feature": "dst_bytes",
+      "importance": 0.07147
+    },
+    {
+      "feature": "logged_in",
+      "importance": 0.04872
+    },
+    {
+      "feature": "dst_host_count",
+      "importance": 0.04219
+    },
+    {
+      "feature": "count",
+      "importance": 0.03996
+    },
+    {
+      "feature": "dst_host_serror_rate",
+      "importance": 0.03886
+    },
+    {
+      "feature": "dst_host_diff_srv_rate",
+      "importance": 0.03669
+    },
+    {
+      "feature": "dst_host_same_src_port_rate",
+      "importance": 0.0349
+    },
+    {
+      "feature": "num_compromised",
+      "importance": 0.02692
+    },
+    {
+      "feature": "service_http",
+      "importance": 0.02657
+    },
+    {
+      "feature": "dst_host_same_srv_rate",
+      "importance": 0.02641
+    },
+    {
+      "feature": "dst_host_srv_diff_host_rate",
+      "importance": 0.02639
+    },
+    {
+      "feature": "flag_S0",
+      "importance": 0.02634
+    },
+    {
+      "feature": "service_telnet",
+      "importance": 0.02434
+    },
+    {
+      "feature": "service_ftp_data",
+      "importance": 0.02386
+    },
+    {
+      "feature": "hot",
+      "importance": 0.02344
+    },
+    {
+      "feature": "srv_count",
+      "importance": 0.02266
+    },
+    {
+      "feature": "root_shell",
+      "importance": 0.02253
+    },
+    {
+      "feature": "diff_srv_rate",
+      "importance": 0.02124
+    }
+  ],
+  "plots": {
+    "confusion_matrix_plot": "/models/plots/confusion_matrix_nsl_kdd.png",
+    "model_comparison_plot": "/models/plots/model_comparison_nsl_kdd.png",
+    "feature_importance_plot": "/models/plots/feature_importance_nsl_kdd.png"
+  }
+}

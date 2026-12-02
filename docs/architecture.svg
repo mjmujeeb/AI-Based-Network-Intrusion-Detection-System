@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="100%" stop-color="#0f1b33"/>
+    </linearGradient>
+    <linearGradient id="cyanBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c243d"/>
+      <stop offset="100%" stop-color="#103252"/>
+    </linearGradient>
+    <linearGradient id="purpleBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <linearGradient id="emeraldBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#062c24"/>
+      <stop offset="100%" stop-color="#0b4639"/>
+    </linearGradient>
+    <linearGradient id="roseBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#381120"/>
+      <stop offset="100%" stop-color="#4c162b"/>
+    </linearGradient>
+    <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#a855f7"/>
+    </marker>
+    <marker id="arrowEmerald" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="620" rx="16" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="560" y="42" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="22" font-weight="700">
+    SentinelAI — AI-Based Network Intrusion Detection System Architecture
+  </text>
+  <text x="560" y="66" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, sans-serif" font-size="13">
+    Dual-Pipeline Hybrid Architecture: Live Passive Scapy/Npcap Packet Monitoring + Leakage-Free Multi-Model ML Engine
+  </text>
+
+  <!-- Column 1: Data Sources -->
+  <rect x="40" y="105" width="230" height="195" rx="12" fill="url(#cyanBox)" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="155" y="135" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">
+    1. LIVE NETWORK TRAFFIC
+  </text>
+  <text x="60" y="165" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; Windows Npcap + Loopback</text>
+  <text x="60" y="188" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; Scapy AsyncSniffer (Passive)</text>
+  <text x="60" y="211" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; IPv4 / IPv6 / TCP / UDP / ICMP</text>
+  <text x="60" y="234" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; Packet Header &amp; Flag Parser</text>
+  <text x="60" y="265" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11">src/capture/sniffer.py</text>
+  <text x="60" y="282" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11">src/capture/packet_parser.py</text>
+
+  <rect x="40" y="340" width="230" height="225" rx="12" fill="url(#purpleBox)" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="155" y="370" text-anchor="middle" fill="#c084fc" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">
+    2. BENCHMARK &amp; CSV DATASETS
+  </text>
+  <text x="60" y="400" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; Real NSL-KDD Benchmark</text>
+  <text x="60" y="423" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; CIC-IDS2017 / UNSW-NB15 CSV</text>
+  <text x="60" y="446" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; 20-Feature Network Flow CSV</text>
+  <text x="60" y="469" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; Auto Schema &amp; Inf/NaN Cleaner</text>
+  <text x="60" y="492" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; Pre-Split Scaling &amp; Encoding</text>
+  <text x="60" y="528" fill="#d8b4fe" font-family="Consolas, monospace" font-size="11">src/ml/preprocessor.py</text>
+  <text x="60" y="545" fill="#d8b4fe" font-family="Consolas, monospace" font-size="11">data/datasets/*.csv</text>
+
+  <!-- Column 2: Feature & Detection Engines -->
+  <rect x="330" y="105" width="265" height="195" rx="12" fill="#101d35" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="462" y="135" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">
+    3. FLOW &amp; BEHAVIORAL ENGINE
+  </text>
+  <text x="348" y="164" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; Bidirectional 5-Tuple FlowTracker</text>
+  <text x="348" y="186" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; 20 Live Statistical Flow Features</text>
+  <text x="348" y="208" fill="#fbbf24" font-family="Segoe UI, sans-serif" font-size="12">&bull; Sliding-Window PortScan Detector</text>
+  <text x="348" y="230" fill="#fbbf24" font-family="Segoe UI, sans-serif" font-size="12">&bull; DoS / Multi-Source DDoS Detector</text>
+  <text x="348" y="252" fill="#fbbf24" font-family="Segoe UI, sans-serif" font-size="12">&bull; Auth BruteForce &amp; TCP Flag Scans</text>
+  <text x="348" y="280" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11">flow_tracker.py | behavioral_rules.py</text>
+
+  <rect x="330" y="340" width="265" height="225" rx="12" fill="#151b38" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="462" y="370" text-anchor="middle" fill="#818cf8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">
+    4. AI / ML DETECTION ENGINE
+  </text>
+  <text x="348" y="400" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; Random Forest Classifier</text>
+  <text x="348" y="422" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; XGBoost Gradient Boosting</text>
+  <text x="348" y="444" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">&bull; Decision Tree Classifier</text>
+  <text x="348" y="468" fill="#34d399" font-family="Segoe UI, sans-serif" font-size="12">&bull; Isolation Forest Anomaly Engine</text>
+  <text x="348" y="492" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; Accuracy, Precision, Recall, F1, CM</text>
+  <text x="348" y="514" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; Persisted Joblib Model Bundles</text>
+  <text x="348" y="545" fill="#a5b4fc" font-family="Consolas, monospace" font-size="11">trainer.py | predictor.py | models/</text>
+
+  <!-- Column 3: Hybrid Orchestrator & SQLite -->
+  <rect x="655" y="125" width="195" height="175" rx="12" fill="url(#roseBox)" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="752" y="155" text-anchor="middle" fill="#fda4af" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700">
+    5. HYBRID ORCHESTRATOR
+  </text>
+  <text x="670" y="185" fill="#ffe4e6" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; Verdict Fusion</text>
+  <text x="670" y="207" fill="#ffe4e6" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; Threat Severity Scoring</text>
+  <text x="670" y="229" fill="#ffe4e6" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; Alert Cooldown Filter</text>
+  <text x="670" y="251" fill="#ffe4e6" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; LIVE vs DATASET Tag</text>
+  <text x="670" y="280" fill="#fda4af" font-family="Consolas, monospace" font-size="10.5">src/detection/engine.py</text>
+
+  <rect x="655" y="345" width="195" height="205" rx="12" fill="url(#emeraldBox)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="752" y="375" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700">
+    6. SQLITE WAL STORAGE
+  </text>
+  <text x="670" y="405" fill="#d1fae5" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; alerts table</text>
+  <text x="670" y="427" fill="#d1fae5" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; packet_logs table</text>
+  <text x="670" y="449" fill="#d1fae5" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; model_runs table</text>
+  <text x="670" y="471" fill="#d1fae5" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; detection_runs table</text>
+  <text x="670" y="495" fill="#a7f3d0" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; CSV &amp; Report Exporter</text>
+  <text x="670" y="530" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">src/database/db_manager.py</text>
+
+  <!-- Column 4: Flask Backend & Web SOC UI -->
+  <rect x="900" y="125" width="185" height="425" rx="12" fill="#0f1a2e" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="992" y="156" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">
+    7. FLASK SOC WEB UI
+  </text>
+  <text x="915" y="190" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">REST API (routes.py)</text>
+  <text x="915" y="214" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; Start / Stop Sniffer</text>
+  <text x="915" y="236" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; Upload &amp; Train ML</text>
+  <text x="915" y="258" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">&bull; Batch Detection API</text>
+
+  <line x1="915" y1="280" x2="1070" y2="280" stroke="#334155" stroke-width="1"/>
+
+  <text x="915" y="308" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">6 Dashboard Views</text>
+  <text x="915" y="332" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="11.5">1. Executive Overview</text>
+  <text x="915" y="354" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="11.5">2. Live Packet Monitor</text>
+  <text x="915" y="376" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="11.5">3. Intrusion &amp; ML Lab</text>
+  <text x="915" y="398" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="11.5">4. Security Alerts</text>
+  <text x="915" y="420" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="11.5">5. Plotly Analytics</text>
+  <text x="915" y="442" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="11.5">6. Audit Logs &amp; CSV</text>
+  <text x="915" y="525" fill="#94a3b8" font-family="Consolas, monospace" font-size="10.5">Bootstrap 5 + Plotly.js</text>
+
+  <!-- Connectors -->
+  <line x1="270" y1="200" x2="322" y2="200" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+  <line x1="270" y1="450" x2="322" y2="450" stroke="#a855f7" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+  <line x1="462" y1="300" x2="462" y2="333" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowCyan)"/>
+  <line x1="595" y1="205" x2="647" y2="205" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+  <line x1="595" y1="435" x2="647" y2="245" stroke="#a855f7" stroke-width="2.0" marker-end="url(#arrowPurple)"/>
+  <line x1="752" y1="300" x2="752" y2="338" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <line x1="850" y1="215" x2="892" y2="215" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+  <line x1="850" y1="445" x2="892" y2="445" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+</svg>

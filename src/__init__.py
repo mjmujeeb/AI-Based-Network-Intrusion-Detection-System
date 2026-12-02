@@ -1,0 +1,1 @@
+"""SentinelAI NIDS core package."""

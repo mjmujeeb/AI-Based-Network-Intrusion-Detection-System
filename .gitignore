@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables & secrets (NEVER commit credentials)
+.env
+*.pem
+*.key
+
+# Sensitive / raw packet captures
+*.pcap
+*.pcapng
+*.cap
+
+# Runtime databases & temporary uploads (preserve schema and sample datasets)
+data/nids_runtime.db
+data/nids_runtime.db-shm
+data/nids_runtime.db-wal
+data/uploads/*.csv
+!data/uploads/.gitkeep
+
+# Runtime logs
+logs/*.log
+!logs/.gitkeep
+
+# Testing / IDE caches
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

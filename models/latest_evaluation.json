@@ -1,0 +1,556 @@
+{
+  "trained_at": "2026-12-02 12:10:07",
+  "dataset_name": "cic_flow_training.csv",
+  "schema_type": "FLOW",
+  "active_model": "Random Forest",
+  "available_models": [
+    "Random Forest",
+    "Decision Tree",
+    "XGBoost"
+  ],
+  "num_train_rows": 3320,
+  "num_test_rows": 830,
+  "num_features_raw": 20,
+  "num_features_encoded": 20,
+  "class_names": [
+    "BruteForce",
+    "DDoS",
+    "DoS",
+    "Normal",
+    "PortScan",
+    "Suspicious"
+  ],
+  "dataset_summary": {
+    "file_name": "cic_flow_training.csv",
+    "file_path": "D:\\jtp\\AI-Based-Network-Intrusion-Detection-System\\data\\datasets\\cic_flow_training.csv",
+    "schema_type": "FLOW",
+    "rows": 4150,
+    "columns": 25,
+    "column_names": [
+      "src_ip",
+      "dst_ip",
+      "src_port",
+      "protocol",
+      "protocol_num",
+      "dst_port",
+      "flow_duration",
+      "total_fwd_packets",
+      "total_bwd_packets",
+      "total_fwd_bytes",
+      "total_bwd_bytes",
+      "pkt_len_min",
+      "pkt_len_max",
+      "pkt_len_mean",
+      "pkt_len_std",
+      "flow_bytes_per_sec",
+      "flow_pkts_per_sec",
+      "flow_iat_mean",
+      "syn_flag_count",
+      "ack_flag_count",
+      "rst_flag_count",
+      "fin_flag_count",
+      "psh_flag_count",
+      "unique_dst_ports_window",
+      "label"
+    ],
+    "has_labels": true,
+    "label_column": "label",
+    "label_distribution": {
+      "Normal": 1800,
+      "DoS": 550,
+      "PortScan": 550,
+      "DDoS": 450,
+      "BruteForce": 450,
+      "Suspicious": 350
+    },
+    "missing_values_found": 0,
+    "infinite_values_cleaned": 0,
+    "duplicate_rows_found": 0
+  },
+  "preprocessing_stats": {
+    "rows_before_cleaning": 4150,
+    "rows_after_dedup": 4150,
+    "final_rows": 4150,
+    "numeric_feature_count": 20,
+    "categorical_feature_count": 0
+  },
+  "active_metrics": {
+    "accuracy": 0.994,
+    "precision": 0.9942,
+    "recall": 0.994,
+    "f1_score": 0.994,
+    "roc_auc": 0.9997,
+    "training_time_sec": 0.758,
+    "confusion_matrix": [
+      [
+        90,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        85,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        110,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        360,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        110,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        70
+      ]
+    ],
+    "per_class_metrics": {
+      "BruteForce": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 90
+      },
+      "DDoS": {
+        "precision": 1.0,
+        "recall": 0.9444,
+        "f1_score": 0.9714,
+        "support": 90
+      },
+      "DoS": {
+        "precision": 0.9565,
+        "recall": 1.0,
+        "f1_score": 0.9778,
+        "support": 110
+      },
+      "Normal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 360
+      },
+      "PortScan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 110
+      },
+      "Suspicious": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 70
+      }
+    }
+  },
+  "model_comparison": {
+    "Random Forest": {
+      "accuracy": 0.994,
+      "precision": 0.9942,
+      "recall": 0.994,
+      "f1_score": 0.994,
+      "roc_auc": 0.9997,
+      "training_time_sec": 0.758,
+      "confusion_matrix": [
+        [
+          90,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          85,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          110,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          360,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          110,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          70
+        ]
+      ],
+      "per_class_metrics": {
+        "BruteForce": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 90
+        },
+        "DDoS": {
+          "precision": 1.0,
+          "recall": 0.9444,
+          "f1_score": 0.9714,
+          "support": 90
+        },
+        "DoS": {
+          "precision": 0.9565,
+          "recall": 1.0,
+          "f1_score": 0.9778,
+          "support": 110
+        },
+        "Normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 360
+        },
+        "PortScan": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 110
+        },
+        "Suspicious": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 70
+        }
+      }
+    },
+    "Decision Tree": {
+      "accuracy": 0.9892,
+      "precision": 0.9892,
+      "recall": 0.9892,
+      "f1_score": 0.9892,
+      "roc_auc": 0.995,
+      "training_time_sec": 0.047,
+      "confusion_matrix": [
+        [
+          89,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          86,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          108,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          358,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          110,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          70
+        ]
+      ],
+      "per_class_metrics": {
+        "BruteForce": {
+          "precision": 1.0,
+          "recall": 0.9889,
+          "f1_score": 0.9944,
+          "support": 90
+        },
+        "DDoS": {
+          "precision": 0.9556,
+          "recall": 0.9556,
+          "f1_score": 0.9556,
+          "support": 90
+        },
+        "DoS": {
+          "precision": 0.9643,
+          "recall": 0.9818,
+          "f1_score": 0.973,
+          "support": 110
+        },
+        "Normal": {
+          "precision": 0.9972,
+          "recall": 0.9944,
+          "f1_score": 0.9958,
+          "support": 360
+        },
+        "PortScan": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 110
+        },
+        "Suspicious": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 70
+        }
+      }
+    },
+    "XGBoost": {
+      "accuracy": 0.9976,
+      "precision": 0.9976,
+      "recall": 0.9976,
+      "f1_score": 0.9976,
+      "roc_auc": 0.9999,
+      "training_time_sec": 1.18,
+      "confusion_matrix": [
+        [
+          90,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          88,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          110,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          360,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          110,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          70
+        ]
+      ],
+      "per_class_metrics": {
+        "BruteForce": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 90
+        },
+        "DDoS": {
+          "precision": 1.0,
+          "recall": 0.9778,
+          "f1_score": 0.9888,
+          "support": 90
+        },
+        "DoS": {
+          "precision": 0.9821,
+          "recall": 1.0,
+          "f1_score": 0.991,
+          "support": 110
+        },
+        "Normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 360
+        },
+        "PortScan": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 110
+        },
+        "Suspicious": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 70
+        }
+      }
+    }
+  },
+  "isolation_forest": {
+    "contamination": 0.08,
+    "trained_on_normal_samples": 1440,
+    "test_anomaly_flag_rate": 0.5277,
+    "unsupervised_attack_recall": 0.8638
+  },
+  "feature_importances": [
+    {
+      "feature": "pkt_len_min",
+      "importance": 0.16463
+    },
+    {
+      "feature": "total_fwd_bytes",
+      "importance": 0.10337
+    },
+    {
+      "feature": "total_fwd_packets",
+      "importance": 0.10329
+    },
+    {
+      "feature": "pkt_len_max",
+      "importance": 0.07827
+    },
+    {
+      "feature": "pkt_len_mean",
+      "importance": 0.07601
+    },
+    {
+      "feature": "pkt_len_std",
+      "importance": 0.05739
+    },
+    {
+      "feature": "ack_flag_count",
+      "importance": 0.05629
+    },
+    {
+      "feature": "rst_flag_count",
+      "importance": 0.0523
+    },
+    {
+      "feature": "total_bwd_bytes",
+      "importance": 0.0468
+    },
+    {
+      "feature": "fin_flag_count",
+      "importance": 0.04666
+    },
+    {
+      "feature": "syn_flag_count",
+      "importance": 0.04602
+    },
+    {
+      "feature": "unique_dst_ports_window",
+      "importance": 0.03305
+    },
+    {
+      "feature": "flow_iat_mean",
+      "importance": 0.02961
+    },
+    {
+      "feature": "psh_flag_count",
+      "importance": 0.02757
+    },
+    {
+      "feature": "total_bwd_packets",
+      "importance": 0.02072
+    },
+    {
+      "feature": "flow_bytes_per_sec",
+      "importance": 0.02061
+    },
+    {
+      "feature": "flow_pkts_per_sec",
+      "importance": 0.01774
+    },
+    {
+      "feature": "flow_duration",
+      "importance": 0.00873
+    },
+    {
+      "feature": "dst_port",
+      "importance": 0.00673
+    },
+    {
+      "feature": "protocol_num",
+      "importance": 0.00419
+    }
+  ],
+  "plots": {
+    "confusion_matrix_plot": "/models/plots/confusion_matrix_flow.png",
+    "model_comparison_plot": "/models/plots/model_comparison_flow.png",
+    "feature_importance_plot": "/models/plots/feature_importance_flow.png"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "all_passed": true,
+  "scenarios": [
+    {
+      "scenario": 1,
+      "name": "Start network monitoring & verify packet capture",
+      "status": "PASS",
+      "details": "Captured 57 live packets on ['Realtek Gaming GbE Family Controller', 'Software Loopback Interface 1']."
+    },
+    {
+      "scenario": 2,
+      "name": "Upload supported dataset & verify preprocessing",
+      "status": "PASS",
+      "details": "Uploaded e2e_uploaded_flow.csv (44 rows, schema=FLOW); cleaned 1 inf and 2 missing values."
+    },
+    {
+      "scenario": 3,
+      "name": "Train ML model & verify evaluation metrics",
+      "status": "PASS",
+      "details": "NSL-KDD RF Acc=99.23%, F1=99.13%; Flow RF Acc=99.40%, F1=99.40%."
+    },
+    {
+      "scenario": 4,
+      "name": "Run detection on normal traffic sample",
+      "status": "PASS",
+      "details": "Evaluated 150 normal flows: 150 classified Normal (100.0% accuracy)."
+    },
+    {
+      "scenario": 5,
+      "name": "Run detection on labelled attack samples",
+      "status": "PASS",
+      "details": "Evaluated 185 attack flows: 185 flagged Malicious (100.0% threat accuracy). Breakdown: {'BruteForce': 35, 'DDoS': 34, 'DoS': 46, 'PortScan': 45, 'Suspicious': 25}."
+    },
+    {
+      "scenario": 6,
+      "name": "Controlled localhost port-scan detection",
+      "status": "PASS",
+      "details": "Triggered LIVE PortScan alert: 'Live Flow ML_CLASSIFIER (Random Forest) flagged PortScan (conf=0.9429, iso=-0.1006)' (Severity: MEDIUM)."
+    },
+    {
+      "scenario": 7,
+      "name": "Stop monitoring & verify capture halts",
+      "status": "PASS",
+      "details": "Sniffer stopped cleanly; packet counter remained frozen at 102 during post-stop traffic."
+    },
+    {
+      "scenario": 8,
+      "name": "Verify security alerts persisted in SQLite database",
+      "status": "PASS",
+      "details": "Verified 7 persisted SQLite alerts spanning modes ['DATASET', 'LIVE']."
+    },
+    {
+      "scenario": 9,
+      "name": "Export detection logs & verify CSV integrity",
+      "status": "PASS",
+      "details": "Exported valid CSV containing 437 rows and 16 columns."
+    },
+    {
+      "scenario": 10,
+      "name": "Restart application & confirm SQLite logs/models persist",
+      "status": "PASS",
+      "details": "Cold restart verified: 437 logs, 7 alerts, and trained Random Forest model restored intact."
+    }
+  ]
+}
